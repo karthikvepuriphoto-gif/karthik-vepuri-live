@@ -21,6 +21,7 @@ const ogImage = thumb((videos.find((v) => v.kind === "live") ?? videos[0]).id);
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
     <meta property="og:title" content={site.title} />
     <meta property="og:description" content={site.description} />
     <meta property="og:url" content={canonical} />
@@ -29,7 +30,8 @@ const ogImage = thumb((videos.find((v) => v.kind === "live") ?? videos[0]).id);
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
-      name: "Karthik Vepuri Live",
+      name: site.brand,
+      alternateName: "KV LIVE by Karthik Vepuri",
       description: site.description,
       url: canonical,
       email: site.email,
@@ -106,7 +108,7 @@ const ogImage = thumb((videos.find((v) => v.kind === "live") ?? videos[0]).id);
           "",
           get("message"),
         ].join("\n");
-        const subject = `Live video enquiry${get("event") ? ": " + get("event") : ""}`;
+        const subject = `KV LIVE enquiry${get("event") ? ": " + get("event") : ""}`;
         location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         const note = document.querySelector("#form-note");
         if (note) note.textContent = "Your email app should open with the message ready to send. If it doesn't, write to me directly at the address below.";
