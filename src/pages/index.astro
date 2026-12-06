@@ -10,6 +10,7 @@ const [featured, ...moreLives] = lives;
 const nav = [
   { href: "#watch", label: "Watch" },
   { href: "#how", label: "How live works" },
+  { href: "#setup", label: "Setup" },
   { href: "#addons", label: "Add-ons" },
   { href: "#included", label: "What's included" },
   { href: "#about", label: "About" },
@@ -18,18 +19,14 @@ const nav = [
 const how = [
   {
     title: "A low-profile setup, never an eyesore",
-    body: "A discreet camera setup that blends into the venue or sanctuary, so it doesn’t distract your guests, the couple or the congregation from what’s happening.",
-  },
-  {
-    title: "Multi-camera, directed live",
-    body: "More than one angle, switched as it happens: the wide view of the room, close-ups of the couple or the speaker, the faces of the family or congregation. It watches like a broadcast, not a phone on a tripod.",
+    body: "Whichever setup you choose, the cameras are discreet and blend into the venue or sanctuary, so they don’t distract your guests, the couple or the congregation from what’s happening.",
   },
   {
     title: "Streaming that holds steady",
     body: "I test the connection and the audio at the venue before guests arrive, so whoever is watching, on whatever device, gets a steady picture and clear sound.",
   },
   {
-    title: "One private link for family worldwide",
+    title: "One link for everyone who can’t be there",
     body: "Everyone gets the same link. No app and no sign-up; it opens on a phone, tablet or TV. Only the people you send it to will find it.",
   },
   {
@@ -40,9 +37,26 @@ const how = [
 
 const steps = [
   { title: "Tell me about the day", body: "Date, venue, and where your family or congregation will be watching from." },
-  { title: "Plan and test", body: "We agree camera positions, audio and the stream schedule in your guests' time zones. You get the link ahead of time." },
+  { title: "Plan and test", body: "We choose single or multi-camera, then agree camera positions, audio and the stream schedule in your guests' time zones. You get the link ahead of time." },
   { title: "Go live", body: "I run the cameras and the stream on the day, so you can be in the moment." },
   { title: "Recording and add-ons", body: "The full recording stays online. Any add-ons you’ve chosen follow after the event." },
+];
+
+const setups = [
+  {
+    title: "Single camera",
+    lead: "The simplest setup, with the smallest footprint.",
+    body: "One camera giving a steady, clear view of the whole event. It is quick to set up and easy to forget is there.",
+    best: "Ideal for church services and smaller rooms.",
+    ask: "single camera",
+  },
+  {
+    title: "Multi-camera",
+    lead: "Directed switching between angles.",
+    body: "Several angles, switched live as it happens: the wide view of the room, close-ups of the couple or the speaker, the faces of the family. It watches like a broadcast.",
+    best: "Ideal for weddings and bigger events.",
+    ask: "multi-camera",
+  },
 ];
 
 const addons = [
@@ -73,8 +87,8 @@ const addons = [
 ];
 
 const included = [
-  "Live, multi-camera stream of the ceremony, reception or service",
-  "A discreet, low-profile camera setup",
+  "Live stream of the ceremony, reception or service, single or multi-camera",
+  "A discreet, low-profile setup either way",
   "Connection and audio check at the venue",
   "One private link to share with family",
   "The full recording afterward",
@@ -168,7 +182,27 @@ const included = [
       </div>
     </section>
 
-    <section class="sec" id="addons" aria-labelledby="addons-h">
+    <section class="sec" id="setup" aria-labelledby="setup-h">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <h2 id="setup-h" class="h2">Choose your setup.</h2>
+          <p class="lead">Single camera or multi-camera: pick what fits the room and the occasion. Both are low-profile, both stream live, and both come with the full recording afterward.</p>
+        </div>
+        <div class="setups">
+          {setups.map((o) => (
+            <article class="setup reveal">
+              <h3 class="setup__t">{o.title}</h3>
+              <p class="setup__lead">{o.lead}</p>
+              <p class="row__b">{o.body}</p>
+              <p class="setup__best">{o.best}</p>
+              <a class="link" href="#contact">Ask about {o.ask} <span aria-hidden="true">→</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="addons" aria-labelledby="addons-h">
       <div class="wrap">
         <div class="sec__head reveal">
           <h2 id="addons-h" class="h2">Add-ons, only if you need them.</h2>
