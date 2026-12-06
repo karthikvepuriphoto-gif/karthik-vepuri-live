@@ -1,0 +1,111 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource/instrument-serif";
+import "../styles/global.css";
+import { site } from "../data/site";
+import { thumb, videos } from "../data/videos";
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = thumb((videos.find((v) => v.kind === "live") ?? videos[0]).id);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#0b0908" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      name: "Karthik Vepuri Live",
+      description: site.description,
+      url: canonical,
+      email: site.email,
+      areaServed: "Worldwide viewers; events in and around Lincoln, Nebraska",
+      address: { "@type": "PostalAddress", addressLocality: "Lincoln", addressRegion: "NE", addressCountry: "US" },
+      founder: { "@type": "Person", name: site.name },
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      document.documentElement.classList.add("js");
+
+      // Reveal on scroll
+      const io = "IntersectionObserver" in window
+        ? new IntersectionObserver((entries) => {
+            for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io!.unobserve(e.target); }
+          }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" })
+        : null;
+      document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+
+      // Click-to-play facades: swap the thumbnail for a privacy-friendly YouTube embed
+      function play(facade: HTMLElement) {
+        const id = facade.dataset.videoId!;
+        const title = facade.dataset.title || "Video";
+        const f = document.createElement("iframe");
+        f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+        f.title = title;
+        f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+        f.allowFullscreen = true;
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        f.className = "facade__frame";
+        facade.querySelector(".facade__btn")?.replaceWith(f);
+        facade.classList.add("is-playing");
+        f.focus();
+      }
+      document.addEventListener("click", (ev) => {
+        const t = ev.target as HTMLElement;
+        const btn = t.closest(".facade__btn");
+        if (btn) { play(btn.closest(".facade") as HTMLElement); return; }
+        const trigger = t.closest<HTMLElement>("[data-play]");
+        if (trigger) {
+          const target = document.querySelector<HTMLElement>(trigger.dataset.play!);
+          const facade = target?.querySelector<HTMLElement>(".facade");
+          if (target && facade) {
+            ev.preventDefault();
+            target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+            if (facade.querySelector(".facade__btn")) play(facade);
+          }
+        }
+      });
+
+      // Mobile menu closes on link tap
+      document.querySelectorAll<HTMLDetailsElement>("details.menu").forEach((d) =>
+        d.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) d.open = false; })
+      );
+
+      // Contact form -> mailto (opens the visitor's own email app)
+      const form = document.querySelector<HTMLFormElement>("#contact-form");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const d = new FormData(form);
+        const get = (k: string) => String(d.get(k) || "").trim();
+        const body = [
+          `Name: ${get("name")}`,
+          `Event and date: ${get("event")}`,
+          `Event location / where family will watch from: ${get("location")}`,
+          "",
+          get("message"),
+        ].join("\n");
+        const subject = `Live video enquiry${get("event") ? ": " + get("event") : ""}`;
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const note = document.querySelector("#form-note");
+        if (note) note.textContent = "Your email app should open with the message ready to send. If it doesn't, write to me directly at the address below.";
+      });
+    </script>
+  </body>
+</html>
