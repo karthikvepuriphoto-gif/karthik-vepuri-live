@@ -1,12 +1,11 @@
 // All videos on the site live in this one list. To add a video, add an entry.
 //
 //  kind: "live"  -> a full livestream (16:9). The FIRST "live" entry is the big
-//                   featured player; any more appear in a grid below it.
-//  kind: "short" -> a vertical 9:16 cut. All "short" entries show in the
-//                   short-format section, side by side. With none, that
-//                   section shows the offer card instead (no example video).
+//                   featured player; any more appear below it, one per row.
+//                   Highlight films and short cuts are add-ons and have no
+//                   example videos for now.
 //
-//  id        YouTube video id (the part after /live/, /shorts/ or ?v=)
+//  id        YouTube video id (the part after /live/ or ?v=)
 //  note      one honest sentence about what the viewer is looking at
 //  crop916   true when YouTube's thumbnail is a letterboxed 16:9 frame of a
 //            vertical video (Shorts), so we crop it to the centre.

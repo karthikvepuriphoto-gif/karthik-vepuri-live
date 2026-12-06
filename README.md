@@ -1,6 +1,6 @@
 # Karthik Vepuri Live
 
-Live-video portfolio for Karthik Vepuri: event livestreaming plus short vertical cuts.
+Live-video portfolio for Karthik Vepuri: event livestreaming (the core service), with a highlight film and short vertical cuts offered as optional add-ons.
 Astro static site, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 Live: https://karthikvepuriphoto-gif.github.io/karthik-vepuri-live/
@@ -9,8 +9,7 @@ Live: https://karthikvepuriphoto-gif.github.io/karthik-vepuri-live/
 Everything lives in one list: `src/data/videos.ts`. Add an entry with the YouTube id.
 
 - `kind: "live"`: full livestream (16:9). The first one is the large featured player; extra ones appear in a grid under it.
-- `kind: "short"`: vertical 9:16 cut. All appear side by side in the short-cuts section. With none, the section shows an offer card (no example video).
-- For Shorts, set `crop916: true` (YouTube's thumbnail is a letterboxed 16:9 frame).
+- Add-ons (highlight film, short cuts) are text cards in the `addons` array at the top of `src/pages/index.astro`; they have no example videos yet. The `short` kind and `crop916` flag remain in the data type for when examples exist.
 
 Players are click-to-play facades; the YouTube embed (youtube-nocookie.com) only loads when a visitor clicks play.
 
