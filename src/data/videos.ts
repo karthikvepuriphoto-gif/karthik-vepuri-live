@@ -33,6 +33,13 @@ export const videos: Video[] = [
     channel: "Karthik Vepuri",
     note: "Another full-length wedding livestream, from my channel.",
   },
+  {
+    id: "KKF0oJhPLQQ",
+    kind: "live",
+    title: "Niruktha Gotoor and Kevin Carder – Reception",
+    channel: "Karthik Vepuri",
+    note: "A full-length livestream that includes a Christian wedding reception.",
+  },
 ];
 
 export const thumb = (id: string, size: "maxresdefault" | "hqdefault" = "maxresdefault") =>
