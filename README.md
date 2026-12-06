@@ -3,7 +3,7 @@
 KV LIVE by Karthik Vepuri: live-video portfolio. event livestreaming (the core service), with a highlight film, short vertical cuts and custom thumbnails offered as optional add-ons.
 Astro static site, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
-Live: https://karthikvepuriphoto-gif.github.io/karthik-vepuri-live/
+Live: https://karthikvepuriphoto-gif.github.io/kvlive/
 
 ## Add a video
 Everything lives in one list: `src/data/videos.ts`. Add an entry with the YouTube id.
