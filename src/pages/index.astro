@@ -211,7 +211,7 @@ const included = [
           <p class="lead">Tell me about the day and where your family will be watching from. I’ll reply personally with how I’d stream it.</p>
           <p class="mail"><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
-        <form id="contact-form" class="form reveal" data-email={site.email} action={`mailto:${site.email}`} method="post" enctype="text/plain">
+        <form id="contact-form" class="form reveal" data-email={site.email}>
           <label>Your name<input name="name" type="text" autocomplete="name" required /></label>
           <label>Event and date<input name="event" type="text" placeholder="e.g. Wedding, June 14" /></label>
           <label>Where is the event, and where will family watch from?<input name="location" type="text" /></label>
