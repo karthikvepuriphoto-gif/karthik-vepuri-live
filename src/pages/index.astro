@@ -108,9 +108,12 @@ const included = [
         {moreLives.length > 0 && (
           <div class="more">
             {moreLives.map((v) => (
-              <figure class="reveal">
+              <figure class="more__item reveal">
                 <VideoFacade video={v} badge="Streamed live" />
-                <figcaption class="stage__cap"><span class="stage__title">{v.title}</span><span class="stage__note">{v.note}</span></figcaption>
+                <figcaption class="stage__cap">
+                  <span class="stage__title">{v.title}</span>
+                  <span class="stage__note">{v.note} <a href={`https://www.youtube.com/live/${v.id}`} rel="noopener" target="_blank">Watch on YouTube<span class="sr"> (opens in a new tab)</span></a></span>
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -145,10 +148,9 @@ const included = [
             <li>YouTube Shorts</li>
             <li>WhatsApp</li>
           </ul>
-          <p class="fine">The example here is from my own channel, Engineering Explained in a Minute. It shows how I edit short vertical video; it is not an event clip.</p>
         </div>
         <div class="shorts__vids">
-          {shorts.map((v) => (
+          {shorts.length > 0 ? shorts.map((v) => (
             <figure class="phone reveal">
               <VideoFacade video={v} />
               <figcaption class="stage__cap">
@@ -156,7 +158,21 @@ const included = [
                 <span class="stage__note">{v.channel} · <a href={`https://www.youtube.com/shorts/${v.id}`} rel="noopener" target="_blank">Watch on YouTube<span class="sr"> (opens in a new tab)</span></a></span>
               </figcaption>
             </figure>
-          ))}
+          )) : (
+            <div class="phone phone--offer reveal" role="group" aria-label="What a short-format cut is">
+              <div class="offer">
+                <p class="offer__fmt">9:16 vertical</p>
+                <p class="offer__t">Your day, cut for the phone.</p>
+                <ul class="offer__list">
+                  <li>Highlight teaser</li>
+                  <li>Instagram Reel</li>
+                  <li>YouTube Short</li>
+                  <li>WhatsApp-ready clip</li>
+                </ul>
+                <a class="btn btn--small" href="#contact">Ask about short cuts</a>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

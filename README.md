@@ -9,7 +9,7 @@ Live: https://karthikvepuriphoto-gif.github.io/karthik-vepuri-live/
 Everything lives in one list: `src/data/videos.ts`. Add an entry with the YouTube id.
 
 - `kind: "live"`: full livestream (16:9). The first one is the large featured player; extra ones appear in a grid under it.
-- `kind: "short"`: vertical 9:16 cut. All appear side by side in the short-cuts section.
+- `kind: "short"`: vertical 9:16 cut. All appear side by side in the short-cuts section. With none, the section shows an offer card (no example video).
 - For Shorts, set `crop916: true` (YouTube's thumbnail is a letterboxed 16:9 frame).
 
 Players are click-to-play facades; the YouTube embed (youtube-nocookie.com) only loads when a visitor clicks play.

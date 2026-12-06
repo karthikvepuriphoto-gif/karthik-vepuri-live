@@ -3,7 +3,8 @@
 //  kind: "live"  -> a full livestream (16:9). The FIRST "live" entry is the big
 //                   featured player; any more appear in a grid below it.
 //  kind: "short" -> a vertical 9:16 cut. All "short" entries show in the
-//                   short-format section, side by side.
+//                   short-format section, side by side. With none, that
+//                   section shows the offer card instead (no example video).
 //
 //  id        YouTube video id (the part after /live/, /shorts/ or ?v=)
 //  note      one honest sentence about what the viewer is looking at
@@ -27,12 +28,11 @@ export const videos: Video[] = [
     note: "A full-length wedding livestream, as it was shared with family watching from afar.",
   },
   {
-    id: "KOxuRSOht3E",
-    kind: "short",
-    title: "The Giant Golden Ball That Keeps Taipei 101 Calm",
-    channel: "Engineering Explained in a Minute",
-    note: "An example of my short-form vertical editing, from my own explainer channel. It is not an event clip.",
-    crop916: true,
+    id: "SbIoveFRQZY",
+    kind: "live",
+    title: "Niruktha Gotoor & Kevin Carder – Wedding",
+    channel: "Karthik Vepuri",
+    note: "Another full-length wedding livestream, from my channel.",
   },
 ];
 
