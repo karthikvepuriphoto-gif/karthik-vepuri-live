@@ -44,6 +44,11 @@ const ogImage = thumb((videos.find((v) => v.kind === "live") ?? videos[0]).id);
     <script>
       document.documentElement.classList.add("js");
 
+      // Solid header once the page scrolls
+      const top = document.querySelector(".top");
+      const onScroll = () => top?.classList.toggle("is-solid", window.scrollY > 24);
+      addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
       // Reveal on scroll
       const io = "IntersectionObserver" in window
         ? new IntersectionObserver((entries) => {
